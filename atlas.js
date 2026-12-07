@@ -6,7 +6,7 @@
  const paint=createChart($("chart"));
  function draw(){
   const w=vp.clientWidth,h=vp.clientHeight,k=fit*zoom;if(!w||!h)return;
-  paint({w,h,k,cx,cy,zoom,measurement,territory:$("controlLayer").checked,names:$("islandLayer").checked,fog:$("fogLayer").checked});
+  paint({w,h,k,cx,cy,zoom,measurement,relief:$("reliefLayer").checked,territory:$("controlLayer").checked,names:$("islandLayer").checked,fog:$("fogLayer").checked});
   const choices=[1,2,5,10,20,25,50,100,200,500,1000,2000],target=Math.min(w*.23,96)*milesPerUnit/k;
   const miles=choices.filter(n=>n<=target).pop()||1;$("scaleBar").style.width=(miles*k/milesPerUnit)+"px";$("scaleText").textContent=miles+" mi";
  }
@@ -23,7 +23,7 @@
  }
  function measureMode(on){measuring=on;measurement=[];$("measurePanel").hidden=!on;$("measure").setAttribute("aria-pressed",on);vp.classList.toggle("measuring",on);measureStatus();invalidate();if(on)vp.focus({preventScroll:true})}
  $("measure").onclick=()=>measureMode(!measuring);$("endMeasure").onclick=()=>measureMode(false);$("clearMeasure").onclick=()=>{measurement=[];measureStatus();invalidate()};
- for(const name of ["controlLayer","islandLayer","fogLayer"])$(name).onchange=()=>{$("legend").hidden=!$("controlLayer").checked;invalidate()};
+ for(const name of ["controlLayer","islandLayer","fogLayer","reliefLayer"])$(name).onchange=()=>{$("legend").hidden=!$("controlLayer").checked;invalidate()};
  // Project pins directly into viewport pixels. Labels keep their CSS size at every zoom.
  const labelMetrics=document.createElement("canvas").getContext("2d");
  function layoutPins(){

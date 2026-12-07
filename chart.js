@@ -44,6 +44,10 @@ function createChart(canvas) {
    ctx.fillStyle='#d3c6a4';ctx.fill(t.slopes);ctx.fillStyle='#796f5ce6';ctx.fill(t.shade);ctx.lineWidth=.32;ctx.strokeStyle='#554f43';ctx.stroke(t.ridges);
   }
  }
+ // Approximate free border follows the Alabaster Sierras from the northern headland to the southeast foothills.
+ const freeSierras=new Path2D();
+ [[432.5,155.6],[434.1,151.9],[435.9,149.9],[438.2,146.3],[441.3,146.1],[443.2,150.1],[444.7,152.9],[447,155.1],[448.6,158.5],[449.6,161.1],[450.2,164.2],[451.1,167.8],[449.3,168.6],[447,168.1],[445.9,165.4],[444.4,162.6],[442.2,160.7],[440.8,160.3],[438,160.5],[435.1,159.6],[433.1,158.3]].forEach(([x,y],i)=>i?freeSierras.lineTo(x,y):freeSierras.moveTo(x,y));
+ freeSierras.closePath();
  const continent=[['ISSYLRA',153,194],['TAL’DOREI',395,226],['WILDEMOUNT',656,186],['MARQUET',168,433],['EISELCROSS',576,20],['SHATTERED TEETH',636,477]];
  function strokeLine(points,color,width,dash=[]){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([])}
  function text(t,x,y,sz,color,italic=false,halo='#e5dfbf'){
@@ -63,6 +67,8 @@ function createChart(canvas) {
   if(territory){
    const colors={issylra:'#cdb67e',taldorei:'#c88f79',wildemount:'#c88f79',marquet:'#aba99b',eiselcross:'#cecbb7',unknown:'#d9caa6',disputed:'#d9caa6',empire:'#c88f79',order:'#cdb67e'};
    for(const [reg,p] of groups){ctx.fillStyle=colors[reg];ctx.fill(p,'evenodd')}
+   ctx.save();ctx.clip(groups.get('taldorei'),'evenodd');
+   ctx.fillStyle='#80b5a6';ctx.fill(freeSierras);ctx.strokeStyle='#356c60';ctx.lineWidth=.53;ctx.setLineDash([1.3,.85]);ctx.stroke(freeSierras);ctx.setLineDash([]);ctx.restore();
    ctx.save();ctx.clip(groups.get('issylra'),'evenodd');const south=[[35,291],[79,289],[102,294],[124,289],[149,296],[179,288],[207,293],[231,291],[275,294]];
    ctx.beginPath();south.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.lineTo(275,320);ctx.lineTo(35,320);ctx.closePath();ctx.fillStyle=colors.wildemount;ctx.fill();strokeLine(south,'#704e44',.8,[2,1.5]);ctx.restore();
    // The Imperial report covers Borinken. The fate of the island interior is disputed.

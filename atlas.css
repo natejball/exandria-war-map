@@ -10,3 +10,5 @@
 .pin{overflow:visible}#viewport.dragging,#viewport.dragging .pin{cursor:grabbing}
 
 #legend span.disputed:not(.advance):before{background:repeating-linear-gradient(120deg,#d9caa6 0 3px,#89735a 3px 4px)}
+
+.freeLand{--fill:#80b5a6}

@@ -9,4 +9,4 @@
 .pin .pinlabel{font:var(--city-label-font);line-height:17px;right:auto;white-space:nowrap}
 .pin{overflow:visible}#viewport.dragging,#viewport.dragging .pin{cursor:grabbing}
 
-#legend .disputed:before{background:repeating-linear-gradient(120deg,#d9caa6 0 3px,#89735a 3px 4px)}
+#legend span.disputed:not(.advance):before{background:repeating-linear-gradient(120deg,#d9caa6 0 3px,#89735a 3px 4px)}
